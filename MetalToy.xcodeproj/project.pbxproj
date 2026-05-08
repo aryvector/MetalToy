@@ -1,0 +1,441 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02567091EAC005AC664FDF70 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8E5AA204648A049BFCD01F /* SidebarView.swift */; };
+		02816140F0F0AE3B229AE023 /* LineDiff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A9DACC47B7976AD773529F /* LineDiff.swift */; };
+		080C567388625C331F632D03 /* TabBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19ABF6729C741B799905BC19 /* TabBarView.swift */; };
+		0C271D25F6A688319302D622 /* MetalToyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885EDEB689A77723C08F01A4 /* MetalToyApp.swift */; };
+		0D32FCF8EC87D9B9EE53BEE4 /* CodeEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD8D6CC0EBB81567248DE380 /* CodeEditor.swift */; };
+		0E2CDAB1DB952B8A1BEE7E12 /* DiffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57982A62DC2DD122FF2B9257 /* DiffView.swift */; };
+		13B1E8F7C5AEC138513DA2A1 /* FileTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 069EA0A18C7F8C43B87EBE5D /* FileTreeView.swift */; };
+		45EFF1DE2FAE0F1C00BE59EB /* PassType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45EFF1DD2FAE0F1C00BE59EB /* PassType.swift */; };
+		4B84EEAB22504D8ECB501C37 /* LineNumberRuler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4705898916AD8056A98A5BB /* LineNumberRuler.swift */; };
+		595BB80896ABFBD9B0C0D845 /* Resources in Resources */ = {isa = PBXBuildFile; fileRef = 533EAA84329388CE9BF73C40 /* Resources */; };
+		7726B9378AD708AE5C738FB3 /* ShaderDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E73DFDB1B9F12B42456D249 /* ShaderDocument.swift */; };
+		831ACB8760859D89FDB4C7BA /* HistoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F6F5E2812C9AC457C014FA /* HistoryListView.swift */; };
+		9A2C0FDC112988542B869A08 /* ShaderPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BCDB6CD26B9B21D5C76148E /* ShaderPreviewView.swift */; };
+		AD4E96FCCF2F5E754D3BD526 /* EditorPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = A27A0B3426C540A93032566D /* EditorPane.swift */; };
+		B29810F0871B9D5163519BF2 /* ShaderRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 818F831202C9CE3EDADBD2F8 /* ShaderRenderer.swift */; };
+		B2FE9282B2E3FCE94998046A /* ShaderShim.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AADE7A79855EFB99165273D /* ShaderShim.swift */; };
+		B7D47B0B8099CCC3D6B58D89 /* Uniforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3774E4C3F970AB90715118D8 /* Uniforms.swift */; };
+		BF488CDF3CB1731B04AC49FE /* GLSLSyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F101040E036A142319A4D2B8 /* GLSLSyntaxHighlighter.swift */; };
+		D2CBA72404120592FE402A8C /* PreviewPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9483D0EEAF5646441FA6108D /* PreviewPane.swift */; };
+		F29BA4BF66DD5214C7BD2994 /* Workspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18A4166DF0AD7E8EDF701D3 /* Workspace.swift */; };
+		F63F7728F5813D32853ADF03 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B103611CF528E1B70484A819 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		03F6F5E2812C9AC457C014FA /* HistoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryListView.swift; sourceTree = "<group>"; };
+		069EA0A18C7F8C43B87EBE5D /* FileTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTreeView.swift; sourceTree = "<group>"; };
+		07A9DACC47B7976AD773529F /* LineDiff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineDiff.swift; sourceTree = "<group>"; };
+		0AADE7A79855EFB99165273D /* ShaderShim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaderShim.swift; sourceTree = "<group>"; };
+		19ABF6729C741B799905BC19 /* TabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView.swift; sourceTree = "<group>"; };
+		1BCDB6CD26B9B21D5C76148E /* ShaderPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaderPreviewView.swift; sourceTree = "<group>"; };
+		3774E4C3F970AB90715118D8 /* Uniforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Uniforms.swift; sourceTree = "<group>"; };
+		41DB3166CA83B6D19E9DB062 /* MetalToy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MetalToy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		45EFF1DD2FAE0F1C00BE59EB /* PassType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassType.swift; sourceTree = "<group>"; };
+		533EAA84329388CE9BF73C40 /* Resources */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Resources; path = MetalToy/Resources; sourceTree = SOURCE_ROOT; };
+		57982A62DC2DD122FF2B9257 /* DiffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffView.swift; sourceTree = "<group>"; };
+		6C8E5AA204648A049BFCD01F /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		7E73DFDB1B9F12B42456D249 /* ShaderDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaderDocument.swift; sourceTree = "<group>"; };
+		818F831202C9CE3EDADBD2F8 /* ShaderRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaderRenderer.swift; sourceTree = "<group>"; };
+		885EDEB689A77723C08F01A4 /* MetalToyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalToyApp.swift; sourceTree = "<group>"; };
+		9483D0EEAF5646441FA6108D /* PreviewPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewPane.swift; sourceTree = "<group>"; };
+		A27A0B3426C540A93032566D /* EditorPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorPane.swift; sourceTree = "<group>"; };
+		A4705898916AD8056A98A5BB /* LineNumberRuler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineNumberRuler.swift; sourceTree = "<group>"; };
+		AD8D6CC0EBB81567248DE380 /* CodeEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeEditor.swift; sourceTree = "<group>"; };
+		B103611CF528E1B70484A819 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B18A4166DF0AD7E8EDF701D3 /* Workspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workspace.swift; sourceTree = "<group>"; };
+		F101040E036A142319A4D2B8 /* GLSLSyntaxHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GLSLSyntaxHighlighter.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		039C2BB51230B8C3CE965D4B = {
+			isa = PBXGroup;
+			children = (
+				C4551BC2A9311ACA33815C9C /* MetalToy */,
+				8A38A4FD034C7EDA4176C026 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		181A6D0F650587600A0A2333 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7E73DFDB1B9F12B42456D249 /* ShaderDocument.swift */,
+				B18A4166DF0AD7E8EDF701D3 /* Workspace.swift */,
+				45EFF1DD2FAE0F1C00BE59EB /* PassType.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4D031176F541A1659A77D1BD /* Renderer */ = {
+			isa = PBXGroup;
+			children = (
+				1BCDB6CD26B9B21D5C76148E /* ShaderPreviewView.swift */,
+				818F831202C9CE3EDADBD2F8 /* ShaderRenderer.swift */,
+				0AADE7A79855EFB99165273D /* ShaderShim.swift */,
+				3774E4C3F970AB90715118D8 /* Uniforms.swift */,
+			);
+			path = Renderer;
+			sourceTree = "<group>";
+		};
+		53ED93FED8A04483C0CF0E2B /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				C06D91EB7A5B96CCB166FE43 /* App */,
+				9AD306845D8AF9B55EA2AA38 /* Diff */,
+				EF24615301F6E40ABE250895 /* Editor */,
+				56949515C451E20C538CBAA8 /* Files */,
+				181A6D0F650587600A0A2333 /* Models */,
+				4D031176F541A1659A77D1BD /* Renderer */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		56949515C451E20C538CBAA8 /* Files */ = {
+			isa = PBXGroup;
+			children = (
+				A27A0B3426C540A93032566D /* EditorPane.swift */,
+				069EA0A18C7F8C43B87EBE5D /* FileTreeView.swift */,
+				03F6F5E2812C9AC457C014FA /* HistoryListView.swift */,
+				9483D0EEAF5646441FA6108D /* PreviewPane.swift */,
+				19ABF6729C741B799905BC19 /* TabBarView.swift */,
+			);
+			path = Files;
+			sourceTree = "<group>";
+		};
+		8A38A4FD034C7EDA4176C026 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				41DB3166CA83B6D19E9DB062 /* MetalToy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9AD306845D8AF9B55EA2AA38 /* Diff */ = {
+			isa = PBXGroup;
+			children = (
+				57982A62DC2DD122FF2B9257 /* DiffView.swift */,
+				07A9DACC47B7976AD773529F /* LineDiff.swift */,
+			);
+			path = Diff;
+			sourceTree = "<group>";
+		};
+		C06D91EB7A5B96CCB166FE43 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B103611CF528E1B70484A819 /* ContentView.swift */,
+				885EDEB689A77723C08F01A4 /* MetalToyApp.swift */,
+				6C8E5AA204648A049BFCD01F /* SidebarView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C4551BC2A9311ACA33815C9C /* MetalToy */ = {
+			isa = PBXGroup;
+			children = (
+				533EAA84329388CE9BF73C40 /* Resources */,
+				53ED93FED8A04483C0CF0E2B /* Sources */,
+			);
+			path = MetalToy;
+			sourceTree = "<group>";
+		};
+		EF24615301F6E40ABE250895 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				AD8D6CC0EBB81567248DE380 /* CodeEditor.swift */,
+				F101040E036A142319A4D2B8 /* GLSLSyntaxHighlighter.swift */,
+				A4705898916AD8056A98A5BB /* LineNumberRuler.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		56E41ECE0ED8E1114DA00A3E /* MetalToy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D3F1DFEFE6B0D8D19BE1A107 /* Build configuration list for PBXNativeTarget "MetalToy" */;
+			buildPhases = (
+				78403AB064D4190560E63D53 /* Sources */,
+				E08028FB49552040AB618D8C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MetalToy;
+			packageProductDependencies = (
+			);
+			productName = MetalToy;
+			productReference = 41DB3166CA83B6D19E9DB062 /* MetalToy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C02A6F136FA642F8632DC786 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					56E41ECE0ED8E1114DA00A3E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 189693FB9423FFE062C6BDF6 /* Build configuration list for PBXProject "MetalToy" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 039C2BB51230B8C3CE965D4B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8A38A4FD034C7EDA4176C026 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				56E41ECE0ED8E1114DA00A3E /* MetalToy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E08028FB49552040AB618D8C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				595BB80896ABFBD9B0C0D845 /* Resources in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		78403AB064D4190560E63D53 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D32FCF8EC87D9B9EE53BEE4 /* CodeEditor.swift in Sources */,
+				F63F7728F5813D32853ADF03 /* ContentView.swift in Sources */,
+				0E2CDAB1DB952B8A1BEE7E12 /* DiffView.swift in Sources */,
+				AD4E96FCCF2F5E754D3BD526 /* EditorPane.swift in Sources */,
+				13B1E8F7C5AEC138513DA2A1 /* FileTreeView.swift in Sources */,
+				BF488CDF3CB1731B04AC49FE /* GLSLSyntaxHighlighter.swift in Sources */,
+				831ACB8760859D89FDB4C7BA /* HistoryListView.swift in Sources */,
+				02816140F0F0AE3B229AE023 /* LineDiff.swift in Sources */,
+				4B84EEAB22504D8ECB501C37 /* LineNumberRuler.swift in Sources */,
+				0C271D25F6A688319302D622 /* MetalToyApp.swift in Sources */,
+				D2CBA72404120592FE402A8C /* PreviewPane.swift in Sources */,
+				7726B9378AD708AE5C738FB3 /* ShaderDocument.swift in Sources */,
+				9A2C0FDC112988542B869A08 /* ShaderPreviewView.swift in Sources */,
+				B29810F0871B9D5163519BF2 /* ShaderRenderer.swift in Sources */,
+				45EFF1DE2FAE0F1C00BE59EB /* PassType.swift in Sources */,
+				B2FE9282B2E3FCE94998046A /* ShaderShim.swift in Sources */,
+				02567091EAC005AC664FDF70 /* SidebarView.swift in Sources */,
+				080C567388625C331F632D03 /* TabBarView.swift in Sources */,
+				B7D47B0B8099CCC3D6B58D89 /* Uniforms.swift in Sources */,
+				F29BA4BF66DD5214C7BD2994 /* Workspace.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		46C93C97BB80E3F5AEA5E01E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MetalToy/MetalToy.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = MetalToy/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.metaltoy.app;
+				PRODUCT_NAME = MetalToy;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		6FC7F2F9D56A521B309759B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		BC513CB22D7808451642DC24 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		C2FB583DD95D07D137542DEA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MetalToy/MetalToy.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = MetalToy/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.metaltoy.app;
+				PRODUCT_NAME = MetalToy;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		189693FB9423FFE062C6BDF6 /* Build configuration list for PBXProject "MetalToy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC513CB22D7808451642DC24 /* Debug */,
+				6FC7F2F9D56A521B309759B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D3F1DFEFE6B0D8D19BE1A107 /* Build configuration list for PBXNativeTarget "MetalToy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				46C93C97BB80E3F5AEA5E01E /* Debug */,
+				C2FB583DD95D07D137542DEA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C02A6F136FA642F8632DC786 /* Project object */;
+}

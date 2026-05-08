@@ -1,0 +1,58 @@
+{
+  "enabledPasses" : [
+    "Buffer A",
+    "Image"
+  ],
+  "passConfigs" : [
+    "Image",
+    {
+      "channels" : [
+        {
+          "buffer" : {
+            "_0" : "Buffer A"
+          }
+        },
+        {
+          "none" : {
+
+          }
+        },
+        {
+          "none" : {
+
+          }
+        },
+        {
+          "none" : {
+
+          }
+        }
+      ]
+    },
+    "Buffer A",
+    {
+      "channels" : [
+        {
+          "buffer" : {
+            "_0" : "Buffer A"
+          }
+        },
+        {
+          "none" : {
+
+          }
+        },
+        {
+          "none" : {
+
+          }
+        },
+        {
+          "none" : {
+
+          }
+        }
+      ]
+    }
+  ]
+}
