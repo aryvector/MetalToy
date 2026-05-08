@@ -35,20 +35,22 @@ Write `void mainImage(out vec4 fragColor, in vec2 fragCoord)` exactly as you wou
 
 ---
 
-## Building
+## Install
 
-Requires Xcode 15+ and macOS 13+.
+Download the latest `MetalToy.dmg` from [Releases](../../releases), open it, and drag MetalToy to Applications.
+
+## Building from source
+
+Requires Xcode 15+ and macOS 13+. Uses [XcodeGen](https://github.com/yonaskolb/XcodeGen) to generate the Xcode project from `project.yml`.
 
 ```bash
-brew install xcodegen
+brew install xcodegen   # one-time setup
 cd MetalToy
 xcodegen generate
 open MetalToy.xcodeproj
 ```
 
 Then ⌘R in Xcode.
-
-> If menus don't open files or saves silently fail, the App Sandbox capability may have been re-added. Select the MetalToy target → Signing & Capabilities → click the × on "App Sandbox".
 
 ---
 
