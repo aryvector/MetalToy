@@ -24,7 +24,7 @@ Write `void mainImage(out vec4 fragColor, in vec2 fragCoord)` exactly as you wou
 - **Shadertoy-compatible API** — `iTime`, `iResolution`, `iMouse`, `iFrame`, `iTimeDelta`, `iDate`, `iFrameRate`, `iSampleRate`, `iChannelResolution`.
 - **Multi-buffer rendering** — Buffer A/B/C/D passes with double-buffered feedback textures (ping-pong). Each buffer can read from any other buffer or itself, matching Shadertoy's multi-pass architecture.
 - **Texture inputs** — bind image files to `iChannel0..3` for any pass. Supports common formats (PNG, JPEG, etc.).
-- **GLSL → MSL shim** — type aliases (`vec3` → `float3`, …), GLSL-semantics `mod()`, `atan(y,x)` → `atan2`, `texture()`, `textureLod()`, `texelFetch()`. Handles the vast majority of Shadertoy code unchanged.
+- **GLSL → MSL transpiler** — vendored glslang + SPIRV-Cross (`vendor/`, built with `make libs`); broad GLSL compatibility for Shadertoy-style shaders.
 - **Live recompile** — debounced 400 ms after the last keystroke, on a background queue. The previous good shader keeps rendering while a new one compiles.
 - **Triple-buffered uniforms**, pipeline state cache, fullscreen-triangle draw — 60 fps, one draw call per pass.
 - **VS Code Dark+ editor** — GLSL syntax highlighting, line numbers, multi-cursor (⌘-click), native undo/redo, find bar (⌘F), auto-indent, 4-space tabs.
@@ -43,10 +43,14 @@ Download the latest `MetalToy.dmg` from [Releases](../../releases), open it, and
 
 Requires Xcode 15+ and macOS 13+. Uses [XcodeGen](https://github.com/yonaskolb/XcodeGen) to generate the Xcode project from `project.yml`.
 
+Transpiler libraries live under `vendor/` (git submodules) and install to `build/install`:
+
 ```bash
-brew install xcodegen   # one-time setup
+brew install xcodegen cmake   # one-time setup
 cd MetalToy
-xcodegen generate
+git submodule update --init --recursive
+make libs                     # builds glslang + SPIRV-Cross (first run takes a few minutes)
+xcodegen generate             # optional, if you use XcodeGen
 open MetalToy.xcodeproj
 ```
 
@@ -90,6 +94,8 @@ MetalToy/
 ├── README.md
 ├── LICENSE
 ├── project.yml                  # XcodeGen spec
+├── Makefile                     # vendor transpiler build (make libs)
+├── .gitmodules                  # vendor/glslang, vendor/SPIRV-Cross
 ├── MetalToy/
 │   ├── Info.plist
 │   ├── MetalToy.entitlements
@@ -111,7 +117,8 @@ MetalToy/
 ## Limitations
 
 - No audio / VR / cubemap inputs.
-- Identifiers named `in` may collide with the GLSL `in` qualifier rewrite — rename them if needed.
+- First build requires transpiler libs (`make libs` in this repo).
+- Compile time per pass is higher than the old text-shim path (full GLSL → SPIR-V → MSL).
 
 ---
 

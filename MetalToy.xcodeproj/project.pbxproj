@@ -22,8 +22,9 @@
 		9A2C0FDC112988542B869A08 /* ShaderPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BCDB6CD26B9B21D5C76148E /* ShaderPreviewView.swift */; };
 		AD4E96FCCF2F5E754D3BD526 /* EditorPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = A27A0B3426C540A93032566D /* EditorPane.swift */; };
 		B29810F0871B9D5163519BF2 /* ShaderRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 818F831202C9CE3EDADBD2F8 /* ShaderRenderer.swift */; };
-		B2FE9282B2E3FCE94998046A /* ShaderShim.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AADE7A79855EFB99165273D /* ShaderShim.swift */; };
 		B7D47B0B8099CCC3D6B58D89 /* Uniforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3774E4C3F970AB90715118D8 /* Uniforms.swift */; };
+		MT0000010000000000000001 /* SPIRVTranslator.swift in Sources */ = {isa = PBXBuildFile; fileRef = MT0000020000000000000002 /* SPIRVTranslator.swift */; };
+		MT0000010000000000000003 /* ShaderTranspiler.mm in Sources */ = {isa = PBXBuildFile; fileRef = MT0000020000000000000004 /* ShaderTranspiler.mm */; };
 		BF488CDF3CB1731B04AC49FE /* GLSLSyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F101040E036A142319A4D2B8 /* GLSLSyntaxHighlighter.swift */; };
 		D2CBA72404120592FE402A8C /* PreviewPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9483D0EEAF5646441FA6108D /* PreviewPane.swift */; };
 		F29BA4BF66DD5214C7BD2994 /* Workspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18A4166DF0AD7E8EDF701D3 /* Workspace.swift */; };
@@ -34,7 +35,10 @@
 		03F6F5E2812C9AC457C014FA /* HistoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryListView.swift; sourceTree = "<group>"; };
 		069EA0A18C7F8C43B87EBE5D /* FileTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTreeView.swift; sourceTree = "<group>"; };
 		07A9DACC47B7976AD773529F /* LineDiff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineDiff.swift; sourceTree = "<group>"; };
-		0AADE7A79855EFB99165273D /* ShaderShim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaderShim.swift; sourceTree = "<group>"; };
+		MT0000020000000000000002 /* SPIRVTranslator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SPIRVTranslator.swift; sourceTree = "<group>"; };
+		MT0000020000000000000004 /* ShaderTranspiler.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ShaderTranspiler.mm; sourceTree = "<group>"; };
+		MT0000020000000000000005 /* ShaderTranspiler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShaderTranspiler.h; sourceTree = "<group>"; };
+		MT0000020000000000000006 /* MetalToy-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MetalToy-Bridging-Header.h"; sourceTree = "<group>"; };
 		19ABF6729C741B799905BC19 /* TabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView.swift; sourceTree = "<group>"; };
 		1BCDB6CD26B9B21D5C76148E /* ShaderPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaderPreviewView.swift; sourceTree = "<group>"; };
 		3774E4C3F970AB90715118D8 /* Uniforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Uniforms.swift; sourceTree = "<group>"; };
@@ -79,7 +83,9 @@
 			children = (
 				1BCDB6CD26B9B21D5C76148E /* ShaderPreviewView.swift */,
 				818F831202C9CE3EDADBD2F8 /* ShaderRenderer.swift */,
-				0AADE7A79855EFB99165273D /* ShaderShim.swift */,
+				MT0000020000000000000005 /* ShaderTranspiler.h */,
+				MT0000020000000000000004 /* ShaderTranspiler.mm */,
+				MT0000020000000000000002 /* SPIRVTranslator.swift */,
 				3774E4C3F970AB90715118D8 /* Uniforms.swift */,
 			);
 			path = Renderer;
@@ -140,6 +146,7 @@
 		C4551BC2A9311ACA33815C9C /* MetalToy */ = {
 			isa = PBXGroup;
 			children = (
+				MT0000020000000000000006 /* MetalToy-Bridging-Header.h */,
 				533EAA84329388CE9BF73C40 /* Resources */,
 				53ED93FED8A04483C0CF0E2B /* Sources */,
 			);
@@ -163,6 +170,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = D3F1DFEFE6B0D8D19BE1A107 /* Build configuration list for PBXNativeTarget "MetalToy" */;
 			buildPhases = (
+				MT0000030000000000000001 /* Check Transpiler Libraries */,
 				78403AB064D4190560E63D53 /* Sources */,
 				E08028FB49552040AB618D8C /* Resources */,
 			);
@@ -222,6 +230,28 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		MT0000030000000000000001 /* Check Transpiler Libraries */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Check Transpiler Libraries";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "INSTALL=\"${SRCROOT}/build/install\"\nif [ ! -f \"${INSTALL}/lib/libglslang.a\" ]; then\n  echo \"error: Missing transpiler libs at ${INSTALL}\"\n  echo \"Run from MetalToy directory: make libs\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		78403AB064D4190560E63D53 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -242,7 +272,8 @@
 				9A2C0FDC112988542B869A08 /* ShaderPreviewView.swift in Sources */,
 				B29810F0871B9D5163519BF2 /* ShaderRenderer.swift in Sources */,
 				45EFF1DE2FAE0F1C00BE59EB /* PassType.swift in Sources */,
-				B2FE9282B2E3FCE94998046A /* ShaderShim.swift in Sources */,
+				MT0000010000000000000003 /* ShaderTranspiler.mm in Sources */,
+				MT0000010000000000000001 /* SPIRVTranslator.swift in Sources */,
 				02567091EAC005AC664FDF70 /* SidebarView.swift in Sources */,
 				080C567388625C331F632D03 /* TabBarView.swift in Sources */,
 				B7D47B0B8099CCC3D6B58D89 /* Uniforms.swift in Sources */,
@@ -257,20 +288,44 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CODE_SIGN_ENTITLEMENTS = MetalToy/MetalToy.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/build/install/include",
+					"$(SRCROOT)/build/install/include/glslang",
+					"$(SRCROOT)/build/install/include/SPIRV",
+					"$(SRCROOT)/build/install/include/spirv_cross",
+					"$(SRCROOT)/MetalToy/Sources/Renderer",
+				);
 				INFOPLIST_FILE = MetalToy/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/build/install/lib";
+				OTHER_LDFLAGS = (
+					"-lc++",
+					"$(SRCROOT)/build/install/lib/libspirv-cross-msl.a",
+					"$(SRCROOT)/build/install/lib/libspirv-cross-glsl.a",
+					"$(SRCROOT)/build/install/lib/libspirv-cross-core.a",
+					"$(SRCROOT)/build/install/lib/libglslang.a",
+					"$(SRCROOT)/build/install/lib/libglslang-default-resource-limits.a",
+					"$(SRCROOT)/build/install/lib/libSPIRV-Tools-opt.a",
+					"$(SRCROOT)/build/install/lib/libSPIRV-Tools.a",
+					"$(SRCROOT)/build/install/lib/libSPIRV.a",
+					"$(SRCROOT)/build/install/lib/libMachineIndependent.a",
+					"$(SRCROOT)/build/install/lib/libGenericCodeGen.a",
+					"$(SRCROOT)/build/install/lib/libOSDependent.a",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.metaltoy.app;
 				PRODUCT_NAME = MetalToy;
 				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "MetalToy/MetalToy-Bridging-Header.h";
 			};
 			name = Debug;
 		};
@@ -397,20 +452,44 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CODE_SIGN_ENTITLEMENTS = MetalToy/MetalToy.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/build/install/include",
+					"$(SRCROOT)/build/install/include/glslang",
+					"$(SRCROOT)/build/install/include/SPIRV",
+					"$(SRCROOT)/build/install/include/spirv_cross",
+					"$(SRCROOT)/MetalToy/Sources/Renderer",
+				);
 				INFOPLIST_FILE = MetalToy/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/build/install/lib";
+				OTHER_LDFLAGS = (
+					"-lc++",
+					"$(SRCROOT)/build/install/lib/libspirv-cross-msl.a",
+					"$(SRCROOT)/build/install/lib/libspirv-cross-glsl.a",
+					"$(SRCROOT)/build/install/lib/libspirv-cross-core.a",
+					"$(SRCROOT)/build/install/lib/libglslang.a",
+					"$(SRCROOT)/build/install/lib/libglslang-default-resource-limits.a",
+					"$(SRCROOT)/build/install/lib/libSPIRV-Tools-opt.a",
+					"$(SRCROOT)/build/install/lib/libSPIRV-Tools.a",
+					"$(SRCROOT)/build/install/lib/libSPIRV.a",
+					"$(SRCROOT)/build/install/lib/libMachineIndependent.a",
+					"$(SRCROOT)/build/install/lib/libGenericCodeGen.a",
+					"$(SRCROOT)/build/install/lib/libOSDependent.a",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.metaltoy.app;
 				PRODUCT_NAME = MetalToy;
 				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "MetalToy/MetalToy-Bridging-Header.h";
 			};
 			name = Release;
 		};

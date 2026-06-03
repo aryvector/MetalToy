@@ -296,13 +296,13 @@ struct EditorPane: View {
         .background(Color(white: 0.1))
     }
 
-    private static let preludeLineCount: Int = {
-        let preludeLines = ShaderShim.prelude.components(separatedBy: "\n").count
-        let structOpenLines = ShaderShim.structOpen.components(separatedBy: "\n").count
-        return preludeLines + structOpenLines
-    }()
+    /// SPIRV-Cross MSL wrapper line count (vertex + uniforms + helpers); approximate for Metal `program_source` remap.
+    private static let generatedMSLHeaderLines = 80
 
     static func cleanMetalError(_ raw: String) -> String {
+        if raw.contains("GLSL compilation failed") || raw.contains("SPIRV-Cross") {
+            return raw
+        }
         let lines = raw.components(separatedBy: "\n")
         let mapped = lines.map { line -> String in
             guard let match = line.range(of: #"program_source:(\d+):(\d+)"#, options: .regularExpression) else {
@@ -311,7 +311,7 @@ struct EditorPane: View {
             let fragment = String(line[match])
             let parts = fragment.split(separator: ":")
             guard parts.count >= 3, let metalLine = Int(parts[1]) else { return line }
-            let userLine = max(metalLine - preludeLineCount, 1)
+            let userLine = max(metalLine - generatedMSLHeaderLines, 1)
             return line.replacingCharacters(
                 in: match,
                 with: "line \(userLine):\(parts[2])"

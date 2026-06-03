@@ -68,6 +68,8 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
     // MARK: - Dummy texture for unbound channels
 
     private let dummyTexture: MTLTexture
+    private let vertexBuffer: MTLBuffer
+    private let channelSampler: MTLSamplerState
 
     // MARK: - Current multi-pass config
 
@@ -105,6 +107,25 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
         dummy.replace(region: MTLRegionMake2D(0, 0, 1, 1),
                       mipmapLevel: 0, withBytes: black, bytesPerRow: 4)
         self.dummyTexture = dummy
+
+        let vertices: [SIMD2<Float>] = [
+            SIMD2(-1, -1), SIMD2(1, -1), SIMD2(-1, 1), SIMD2(1, 1),
+        ]
+        guard let vbuf = device.makeBuffer(
+            bytes: vertices,
+            length: MemoryLayout<SIMD2<Float>>.stride * vertices.count,
+            options: [.storageModeShared]
+        ) else { return nil }
+        vbuf.label = "FullscreenQuad"
+        self.vertexBuffer = vbuf
+
+        let samplerDesc = MTLSamplerDescriptor()
+        samplerDesc.minFilter = .linear
+        samplerDesc.magFilter = .linear
+        samplerDesc.sAddressMode = .repeat
+        samplerDesc.tAddressMode = .repeat
+        guard let sampler = device.makeSamplerState(descriptor: samplerDesc) else { return nil }
+        self.channelSampler = sampler
 
         super.init()
 
@@ -175,9 +196,17 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
     }
 
     private func compilePass(_ pass: PassType, source: String) {
-        let wrapped = ShaderShim.wrap(source)
-        let hash = wrapped.hashValue
+        let (msl, transpileError) = SPIRVTranslator.compileToMSL(source)
+        guard let fullMSL = msl else {
+            let message = transpileError ?? "GLSL transpilation failed"
+            NSLog("MetalToy: transpile failed for %@: %@", pass.rawValue, message)
+            onCompileResult?(.failure(NSError(domain: "MetalToy", code: 2, userInfo: [
+                NSLocalizedDescriptionKey: message
+            ])))
+            return
+        }
 
+        let hash = fullMSL.hashValue
         if let cached = pipelineCache[hash] {
             passPipelines[pass] = cached
             needsReset = true
@@ -191,11 +220,11 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
             guard let self = self else { return }
             let started = CACurrentMediaTime()
             do {
-                let lib = try self.device.makeLibrary(source: wrapped, options: nil)
-                guard let vfn = lib.makeFunction(name: "vertex_main"),
-                      let ffn = lib.makeFunction(name: "fragment_main") else {
+                let lib = try self.device.makeLibrary(source: fullMSL, options: nil)
+                guard let vfn = lib.makeFunction(name: "vertexShader"),
+                      let ffn = lib.makeFunction(name: "fragmentShader") else {
                     throw NSError(domain: "MetalToy", code: 1, userInfo: [
-                        NSLocalizedDescriptionKey: "vertex_main / fragment_main missing in \(pass.rawValue)"
+                        NSLocalizedDescriptionKey: "vertexShader / fragmentShader missing in \(pass.rawValue)"
                     ])
                 }
                 let desc = MTLRenderPipelineDescriptor()
@@ -213,7 +242,7 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
                     self.onCompileResult?(.success(elapsedMs))
                 }
             } catch {
-                NSLog("MetalToy: shader compile failed for %@: %@", pass.rawValue, "\(error)")
+                NSLog("MetalToy: Metal compile failed for %@: %@", pass.rawValue, "\(error)")
                 DispatchQueue.main.async {
                     self.onCompileResult?(.failure(error))
                 }
@@ -302,7 +331,8 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
         let options: [MTKTextureLoader.Option: Any] = [
             .textureUsage: MTLTextureUsage.shaderRead.rawValue,
             .textureStorageMode: MTLStorageMode.private.rawValue,
-            .SRGB: false
+            .SRGB: false,
+            .origin: MTKTextureLoader.Origin.bottomLeft,
         ]
         guard let texture = try? textureLoader.newTexture(URL: url, options: options) else {
             return nil
@@ -369,12 +399,14 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
         uniformIndex = (uniformIndex + 1) % Self.maxInFlight
         let ubuf = uniformBuffers[uniformIndex]
         var u = Uniforms()
-        u.iResolution = SIMD3<Float>(Float(size.width), Float(size.height), 1.0)
+        u.iResolution = (Float(size.width), Float(size.height), 1.0)
         u.iTime = Float(elapsed)
         u.iTimeDelta = Float(dt)
         u.iFrame = frameIndex
-        u.iFrameRate = 60
         u.iMouse = mouse
+        u.iOffset = .zero
+        u.iSampleRate = 44100
+        u.iChannelTime = SIMD4(repeating: Float(elapsed))
 
         let comps = Self.calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: Date())
         let secondsInDay = Float((comps.hour ?? 0) * 3600 + (comps.minute ?? 0) * 60 + (comps.second ?? 0))
@@ -390,28 +422,24 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
                   let pipeline = passPipelines[pass] else { continue }
 
             let channelInputs = currentChannels[pass] ?? [.none, .none, .none, .none]
-            let ch0Tex = textureForChannel(channelInputs.count > 0 ? channelInputs[0] : .none)
-            let ch1Tex = textureForChannel(channelInputs.count > 1 ? channelInputs[1] : .none)
-            let ch2Tex = textureForChannel(channelInputs.count > 2 ? channelInputs[2] : .none)
-            let ch3Tex = textureForChannel(channelInputs.count > 3 ? channelInputs[3] : .none)
+            let channelTextures = (0..<4).map { i -> MTLTexture in
+                let input = channelInputs.count > i ? channelInputs[i] : .none
+                return textureForChannel(input)
+            }
 
-            u.iChannelResolution0 = SIMD3<Float>(Float(ch0Tex.width), Float(ch0Tex.height), 1)
-            u.iChannelResolution1 = SIMD3<Float>(Float(ch1Tex.width), Float(ch1Tex.height), 1)
-            u.iChannelResolution2 = SIMD3<Float>(Float(ch2Tex.width), Float(ch2Tex.height), 1)
-            u.iChannelResolution3 = SIMD3<Float>(Float(ch3Tex.width), Float(ch3Tex.height), 1)
+            u.iChannelResolution = (
+                Uniforms.channelResolution(for: channelTextures[0]),
+                Uniforms.channelResolution(for: channelTextures[1]),
+                Uniforms.channelResolution(for: channelTextures[2]),
+                Uniforms.channelResolution(for: channelTextures[3])
+            )
 
             memcpy(ubuf.contents(), &u, MemoryLayout<Uniforms>.size)
 
             if pass == .image {
                 guard let rpd = view.currentRenderPassDescriptor else { continue }
                 guard let enc = cmd.makeRenderCommandEncoder(descriptor: rpd) else { continue }
-                enc.setRenderPipelineState(pipeline)
-                enc.setFragmentBuffer(ubuf, offset: 0, index: 0)
-                enc.setFragmentTexture(ch0Tex, index: 0)
-                enc.setFragmentTexture(ch1Tex, index: 1)
-                enc.setFragmentTexture(ch2Tex, index: 2)
-                enc.setFragmentTexture(ch3Tex, index: 3)
-                enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+                encodePass(enc, pipeline: pipeline, ubuf: ubuf, textures: channelTextures)
                 enc.endEncoding()
             } else {
                 let target = renderTarget(pass)
@@ -422,13 +450,7 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
                 rpd.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
 
                 guard let enc = cmd.makeRenderCommandEncoder(descriptor: rpd) else { continue }
-                enc.setRenderPipelineState(pipeline)
-                enc.setFragmentBuffer(ubuf, offset: 0, index: 0)
-                enc.setFragmentTexture(ch0Tex, index: 0)
-                enc.setFragmentTexture(ch1Tex, index: 1)
-                enc.setFragmentTexture(ch2Tex, index: 2)
-                enc.setFragmentTexture(ch3Tex, index: 3)
-                enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+                encodePass(enc, pipeline: pipeline, ubuf: ubuf, textures: channelTextures)
                 enc.endEncoding()
             }
         }
@@ -440,5 +462,22 @@ final class ShaderRenderer: NSObject, MTKViewDelegate {
         }
         cmd.present(drawable)
         cmd.commit()
+    }
+
+    private func encodePass(
+        _ enc: MTLRenderCommandEncoder,
+        pipeline: MTLRenderPipelineState,
+        ubuf: MTLBuffer,
+        textures: [MTLTexture]
+    ) {
+        enc.setRenderPipelineState(pipeline)
+        enc.setVertexBuffer(vertexBuffer, offset: 0, index: 0)
+        enc.setVertexBuffer(ubuf, offset: 0, index: 1)
+        enc.setFragmentBuffer(ubuf, offset: 0, index: 0)
+        for i in 0..<4 {
+            enc.setFragmentTexture(textures[i], index: i)
+            enc.setFragmentSamplerState(channelSampler, index: i)
+        }
+        enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
     }
 }
