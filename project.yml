@@ -10,21 +10,32 @@ settings:
     SWIFT_VERSION: "5.9"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
 
+TRANSPILER_INSTALL: $(SRCROOT)/build/install
+
 targets:
   MetalToy:
     type: application
     platform: macOS
     sources:
       - path: MetalToy/Sources
+        excludes:
+          - "**/ShaderShim.swift"
       - path: MetalToy/Resources
         type: folder
+    preBuildScripts:
+      - name: Check Transpiler Libraries
+        script: |
+          INSTALL="${SRCROOT}/build/install"
+          if [ ! -f "${INSTALL}/lib/libglslang.a" ]; then
+            echo "error: Missing transpiler libs at ${INSTALL}"
+            echo "Run from MetalToy directory: make libs"
+            exit 1
+          fi
+        basedOnDependencyAnalysis: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.metaltoy.app
         PRODUCT_NAME: MetalToy
-        # Reference the pre-made files directly. Do not use XcodeGen's
-        # generated info:/entitlements: blocks — those have a habit of
-        # silently failing to apply, which is what causes "nothing works".
         INFOPLIST_FILE: MetalToy/Info.plist
         CODE_SIGN_ENTITLEMENTS: MetalToy/MetalToy.entitlements
         ENABLE_HARDENED_RUNTIME: YES
@@ -32,3 +43,25 @@ targets:
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         COMBINE_HIDPI_IMAGES: YES
+        CLANG_CXX_LANGUAGE_STANDARD: "gnu++17"
+        SWIFT_OBJC_BRIDGING_HEADER: MetalToy/MetalToy-Bridging-Header.h
+        HEADER_SEARCH_PATHS:
+          - $(TRANSPILER_INSTALL)/include
+          - $(TRANSPILER_INSTALL)/include/glslang
+          - $(TRANSPILER_INSTALL)/include/SPIRV
+          - $(TRANSPILER_INSTALL)/include/spirv_cross
+          - $(SRCROOT)/MetalToy/Sources/Renderer
+        LIBRARY_SEARCH_PATHS: $(TRANSPILER_INSTALL)/lib
+        OTHER_LDFLAGS:
+          - -lc++
+          - $(TRANSPILER_INSTALL)/lib/libspirv-cross-msl.a
+          - $(TRANSPILER_INSTALL)/lib/libspirv-cross-glsl.a
+          - $(TRANSPILER_INSTALL)/lib/libspirv-cross-core.a
+          - $(TRANSPILER_INSTALL)/lib/libglslang.a
+          - $(TRANSPILER_INSTALL)/lib/libglslang-default-resource-limits.a
+          - $(TRANSPILER_INSTALL)/lib/libSPIRV-Tools-opt.a
+          - $(TRANSPILER_INSTALL)/lib/libSPIRV-Tools.a
+          - $(TRANSPILER_INSTALL)/lib/libSPIRV.a
+          - $(TRANSPILER_INSTALL)/lib/libMachineIndependent.a
+          - $(TRANSPILER_INSTALL)/lib/libGenericCodeGen.a
+          - $(TRANSPILER_INSTALL)/lib/libOSDependent.a
